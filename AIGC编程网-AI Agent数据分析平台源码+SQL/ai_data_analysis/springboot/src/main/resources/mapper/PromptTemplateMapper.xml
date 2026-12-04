@@ -1,0 +1,70 @@
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.PromptTemplateMapper">
+
+    <select id="selectByTypeAndName" resultType="com.example.entity.PromptTemplate">
+        select * from prompt_template
+        where template_type = #{templateType} and template_name = #{templateName}
+        limit 1
+    </select>
+
+    <select id="selectAll" resultType="com.example.entity.PromptTemplate">
+        select * from prompt_template
+        <where>
+            <if test="templateName != null"> and template_name like concat('%', #{templateName}, '%')</if>
+            <if test="templateType != null"> and template_type = #{templateType}</if>
+            <if test="status != null"> and status = #{status}</if>
+        </where>
+        order by sort asc, id desc
+    </select>
+
+    <delete id="deleteById">
+        delete from prompt_template
+        where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.PromptTemplate" useGeneratedKeys="true" keyProperty="id">
+        insert into prompt_template
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="templateName != null">template_name,</if>
+            <if test="templateType != null">template_type,</if>
+            <if test="content != null">content,</if>
+            <if test="variables != null">variables,</if>
+            <if test="description != null">description,</if>
+            <if test="status != null">status,</if>
+            <if test="sort != null">sort,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="templateName != null">#{templateName},</if>
+            <if test="templateType != null">#{templateType},</if>
+            <if test="content != null">#{content},</if>
+            <if test="variables != null">#{variables},</if>
+            <if test="description != null">#{description},</if>
+            <if test="status != null">#{status},</if>
+            <if test="sort != null">#{sort},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.PromptTemplate">
+        update prompt_template
+        <set>
+            <if test="templateName != null">template_name = #{templateName},</if>
+            <if test="templateType != null">template_type = #{templateType},</if>
+            <if test="content != null">content = #{content},</if>
+            <if test="variables != null">variables = #{variables},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="sort != null">sort = #{sort},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </set>
+        where id = #{id}
+    </update>
+
+</mapper>

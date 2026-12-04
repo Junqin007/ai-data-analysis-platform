@@ -1,0 +1,72 @@
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.AgentPlanMapper">
+
+    <select id="selectAll" resultType="com.example.entity.AgentPlan">
+        select ap.*, ac.user_id as userId, d.name as datasetName
+        from agent_plan ap
+        left join analysis_conversation ac on ap.conversation_id = ac.id
+        left join dataset d on ap.dataset_id = d.id
+        <where>
+            <if test="userId != null"> and ac.user_id = #{userId}</if>
+            <if test="conversationId != null"> and ap.conversation_id = #{conversationId}</if>
+            <if test="datasetId != null"> and ap.dataset_id = #{datasetId}</if>
+            <if test="goal != null"> and ap.goal like concat('%', #{goal}, '%')</if>
+            <if test="status != null"> and ap.status = #{status}</if>
+        </where>
+        order by ap.id desc
+    </select>
+
+    <delete id="deleteById">
+        delete from agent_plan
+        where id = #{id}
+    </delete>
+
+    <update id="updateById" parameterType="com.example.entity.AgentPlan">
+        update agent_plan
+        <set>
+            <if test="conversationId != null">conversation_id = #{conversationId},</if>
+            <if test="datasetId != null">dataset_id = #{datasetId},</if>
+            <if test="modelConfigId != null">model_config_id = #{modelConfigId},</if>
+            <if test="goal != null">goal = #{goal},</if>
+            <if test="planTitle != null">plan_title = #{planTitle},</if>
+            <if test="planSteps != null">plan_steps = #{planSteps},</if>
+            <if test="rawResponse != null">raw_response = #{rawResponse},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <insert id="insert" parameterType="com.example.entity.AgentPlan" useGeneratedKeys="true" keyProperty="id">
+        insert into agent_plan
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="conversationId != null">conversation_id,</if>
+            <if test="datasetId != null">dataset_id,</if>
+            <if test="modelConfigId != null">model_config_id,</if>
+            <if test="goal != null">goal,</if>
+            <if test="planTitle != null">plan_title,</if>
+            <if test="planSteps != null">plan_steps,</if>
+            <if test="rawResponse != null">raw_response,</if>
+            <if test="status != null">status,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="conversationId != null">#{conversationId},</if>
+            <if test="datasetId != null">#{datasetId},</if>
+            <if test="modelConfigId != null">#{modelConfigId},</if>
+            <if test="goal != null">#{goal},</if>
+            <if test="planTitle != null">#{planTitle},</if>
+            <if test="planSteps != null">#{planSteps},</if>
+            <if test="rawResponse != null">#{rawResponse},</if>
+            <if test="status != null">#{status},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+        </trim>
+    </insert>
+
+</mapper>

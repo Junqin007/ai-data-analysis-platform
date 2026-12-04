@@ -1,0 +1,26 @@
+# 依赖
+node_modules/
+
+# 编译产物
+target/
+dist/
+build/
+
+# WorkBuddy 项目数据
+.workbuddy/
+
+# Word 临时锁文件
+~$*
+
+# 压缩包（源码已展开，无需重复提交）
+*.zip
+
+# 日志与本地缓存
+*.log
+.DS_Store
+Thumbs.db
+
+# IDE 配置
+.idea/
+.vscode/
+*.iml

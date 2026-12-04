@@ -1,0 +1,61 @@
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.DatasetMapper">
+
+    <select id="selectAll" resultType="com.example.entity.Dataset">
+        select * from dataset
+        <where>
+            <if test="name != null"> and name like concat('%', #{name}, '%')</if>
+            <if test="businessScene != null"> and business_scene like concat('%', #{businessScene}, '%')</if>
+            <if test="status != null"> and status = #{status}</if>
+        </where>
+        order by sort asc, id desc
+    </select>
+
+    <delete id="deleteById">
+        delete from dataset
+        where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.Dataset" useGeneratedKeys="true" keyProperty="id">
+        insert into dataset
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="name != null">name,</if>
+            <if test="businessScene != null">business_scene,</if>
+            <if test="tableName != null">table_name,</if>
+            <if test="description != null">description,</if>
+            <if test="status != null">status,</if>
+            <if test="sort != null">sort,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="name != null">#{name},</if>
+            <if test="businessScene != null">#{businessScene},</if>
+            <if test="tableName != null">#{tableName},</if>
+            <if test="description != null">#{description},</if>
+            <if test="status != null">#{status},</if>
+            <if test="sort != null">#{sort},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.Dataset">
+        update dataset
+        <set>
+            <if test="name != null">name = #{name},</if>
+            <if test="businessScene != null">business_scene = #{businessScene},</if>
+            <if test="tableName != null">table_name = #{tableName},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="sort != null">sort = #{sort},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </set>
+        where id = #{id}
+    </update>
+
+</mapper>

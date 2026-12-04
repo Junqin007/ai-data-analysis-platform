@@ -1,0 +1,57 @@
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.AnalysisConversationMapper">
+
+    <select id="selectAll" resultType="com.example.entity.AnalysisConversation">
+        select ac.*, u.name as userName, d.name as datasetName
+        from analysis_conversation ac
+        left join `user` u on ac.user_id = u.id
+        left join dataset d on ac.dataset_id = d.id
+        <where>
+            <if test="userId != null"> and ac.user_id = #{userId}</if>
+            <if test="datasetId != null"> and ac.dataset_id = #{datasetId}</if>
+            <if test="title != null"> and ac.title like concat('%', #{title}, '%')</if>
+            <if test="status != null"> and ac.status = #{status}</if>
+        </where>
+        order by ac.id desc
+    </select>
+
+    <delete id="deleteById">delete from analysis_conversation where id = #{id}</delete>
+
+    <insert id="insert" parameterType="com.example.entity.AnalysisConversation" useGeneratedKeys="true" keyProperty="id">
+        insert into analysis_conversation
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="datasetId != null">dataset_id,</if>
+            <if test="title != null">title,</if>
+            <if test="goal != null">goal,</if>
+            <if test="status != null">status,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="datasetId != null">#{datasetId},</if>
+            <if test="title != null">#{title},</if>
+            <if test="goal != null">#{goal},</if>
+            <if test="status != null">#{status},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.AnalysisConversation">
+        update analysis_conversation
+        <set>
+            <if test="datasetId != null">dataset_id = #{datasetId},</if>
+            <if test="title != null">title = #{title},</if>
+            <if test="goal != null">goal = #{goal},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </set>
+        where id = #{id}
+    </update>
+</mapper>

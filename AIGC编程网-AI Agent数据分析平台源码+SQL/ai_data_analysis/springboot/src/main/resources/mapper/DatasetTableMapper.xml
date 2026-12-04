@@ -1,0 +1,69 @@
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.DatasetTableMapper">
+
+    <select id="selectByDatasetIdAndTableName" resultType="com.example.entity.DatasetTable">
+        select * from dataset_table
+        where dataset_id = #{datasetId} and table_name = #{tableName}
+        limit 1
+    </select>
+
+    <select id="selectAll" resultType="com.example.entity.DatasetTable">
+        select dt.*, d.name as datasetName
+        from dataset_table dt
+        left join dataset d on dt.dataset_id = d.id
+        <where>
+            <if test="datasetId != null"> and dt.dataset_id = #{datasetId}</if>
+            <if test="tableName != null"> and dt.table_name like concat('%', #{tableName}, '%')</if>
+            <if test="status != null"> and dt.status = #{status}</if>
+        </where>
+        order by dt.sort asc, dt.id desc
+    </select>
+
+    <delete id="deleteById">
+        delete from dataset_table
+        where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.DatasetTable" useGeneratedKeys="true" keyProperty="id">
+        insert into dataset_table
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="datasetId != null">dataset_id,</if>
+            <if test="tableName != null">table_name,</if>
+            <if test="tableComment != null">table_comment,</if>
+            <if test="relationDescription != null">relation_description,</if>
+            <if test="status != null">status,</if>
+            <if test="sort != null">sort,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="datasetId != null">#{datasetId},</if>
+            <if test="tableName != null">#{tableName},</if>
+            <if test="tableComment != null">#{tableComment},</if>
+            <if test="relationDescription != null">#{relationDescription},</if>
+            <if test="status != null">#{status},</if>
+            <if test="sort != null">#{sort},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.DatasetTable">
+        update dataset_table
+        <set>
+            <if test="datasetId != null">dataset_id = #{datasetId},</if>
+            <if test="tableName != null">table_name = #{tableName},</if>
+            <if test="tableComment != null">table_comment = #{tableComment},</if>
+            <if test="relationDescription != null">relation_description = #{relationDescription},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="sort != null">sort = #{sort},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </set>
+        where id = #{id}
+    </update>
+
+</mapper>

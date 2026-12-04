@@ -1,0 +1,83 @@
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.DatasetFieldMapper">
+
+    <select id="selectByTableIdAndFieldName" resultType="com.example.entity.DatasetField">
+        select * from dataset_field
+        where table_id = #{tableId} and field_name = #{fieldName}
+        limit 1
+    </select>
+
+    <select id="selectAll" resultType="com.example.entity.DatasetField">
+        select df.*, d.name as datasetName, dt.table_name as tableName
+        from dataset_field df
+        left join dataset d on df.dataset_id = d.id
+        left join dataset_table dt on df.table_id = dt.id
+        <where>
+            <if test="datasetId != null"> and df.dataset_id = #{datasetId}</if>
+            <if test="tableId != null"> and df.table_id = #{tableId}</if>
+            <if test="fieldName != null"> and df.field_name like concat('%', #{fieldName}, '%')</if>
+            <if test="semanticType != null"> and df.semantic_type = #{semanticType}</if>
+        </where>
+        order by df.sort asc, df.id desc
+    </select>
+
+    <delete id="deleteById">
+        delete from dataset_field
+        where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.DatasetField" useGeneratedKeys="true" keyProperty="id">
+        insert into dataset_field
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="datasetId != null">dataset_id,</if>
+            <if test="tableId != null">table_id,</if>
+            <if test="fieldName != null">field_name,</if>
+            <if test="fieldComment != null">field_comment,</if>
+            <if test="fieldType != null">field_type,</if>
+            <if test="semanticType != null">semantic_type,</if>
+            <if test="businessMeaning != null">business_meaning,</if>
+            <if test="queryEnabled != null">query_enabled,</if>
+            <if test="aggregateEnabled != null">aggregate_enabled,</if>
+            <if test="sort != null">sort,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="datasetId != null">#{datasetId},</if>
+            <if test="tableId != null">#{tableId},</if>
+            <if test="fieldName != null">#{fieldName},</if>
+            <if test="fieldComment != null">#{fieldComment},</if>
+            <if test="fieldType != null">#{fieldType},</if>
+            <if test="semanticType != null">#{semanticType},</if>
+            <if test="businessMeaning != null">#{businessMeaning},</if>
+            <if test="queryEnabled != null">#{queryEnabled},</if>
+            <if test="aggregateEnabled != null">#{aggregateEnabled},</if>
+            <if test="sort != null">#{sort},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.DatasetField">
+        update dataset_field
+        <set>
+            <if test="datasetId != null">dataset_id = #{datasetId},</if>
+            <if test="tableId != null">table_id = #{tableId},</if>
+            <if test="fieldName != null">field_name = #{fieldName},</if>
+            <if test="fieldComment != null">field_comment = #{fieldComment},</if>
+            <if test="fieldType != null">field_type = #{fieldType},</if>
+            <if test="semanticType != null">semantic_type = #{semanticType},</if>
+            <if test="businessMeaning != null">business_meaning = #{businessMeaning},</if>
+            <if test="queryEnabled != null">query_enabled = #{queryEnabled},</if>
+            <if test="aggregateEnabled != null">aggregate_enabled = #{aggregateEnabled},</if>
+            <if test="sort != null">sort = #{sort},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </set>
+        where id = #{id}
+    </update>
+
+</mapper>

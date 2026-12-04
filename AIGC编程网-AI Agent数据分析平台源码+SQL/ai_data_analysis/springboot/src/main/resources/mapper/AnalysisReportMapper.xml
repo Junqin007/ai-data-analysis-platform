@@ -1,0 +1,89 @@
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.AnalysisReportMapper">
+    <select id="selectAll" resultType="com.example.entity.AnalysisReport">
+        select ar.*, u.name as userName, d.name as datasetName
+        from analysis_report ar
+        left join `user` u on ar.user_id = u.id
+        left join dataset d on ar.dataset_id = d.id
+        <where>
+            <if test="userId != null"> and ar.user_id = #{userId}</if>
+            <if test="conversationId != null"> and ar.conversation_id = #{conversationId}</if>
+            <if test="planId != null"> and ar.plan_id = #{planId}</if>
+            <if test="datasetId != null"> and ar.dataset_id = #{datasetId}</if>
+            <if test="reportTitle != null"> and ar.report_title like concat('%', #{reportTitle}, '%')</if>
+            <if test="reportStatus != null"> and ar.report_status = #{reportStatus}</if>
+        </where>
+        order by ar.id desc
+    </select>
+
+    <delete id="deleteByPlanId">
+        delete from analysis_report
+        where plan_id = #{planId}
+    </delete>
+
+    <delete id="deleteById">
+        delete from analysis_report
+        where id = #{id}
+    </delete>
+
+    <delete id="deleteOtherByPlanId">
+        delete from analysis_report
+        where plan_id = #{planId}
+          and id != #{id}
+    </delete>
+
+    <update id="updateById" parameterType="com.example.entity.AnalysisReport">
+        update analysis_report
+        <set>
+            <if test="conversationId != null">conversation_id = #{conversationId},</if>
+            <if test="planId != null">plan_id = #{planId},</if>
+            <if test="datasetId != null">dataset_id = #{datasetId},</if>
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="modelConfigId != null">model_config_id = #{modelConfigId},</if>
+            <if test="reportTitle != null">report_title = #{reportTitle},</if>
+            <if test="reportContent != null">report_content = #{reportContent},</if>
+            <if test="analysisGoal != null">analysis_goal = #{analysisGoal},</if>
+            <if test="reportStatus != null">report_status = #{reportStatus},</if>
+            <if test="rawResponse != null">raw_response = #{rawResponse},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <insert id="insert" parameterType="com.example.entity.AnalysisReport" useGeneratedKeys="true" keyProperty="id">
+        insert into analysis_report
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="conversationId != null">conversation_id,</if>
+            <if test="planId != null">plan_id,</if>
+            <if test="datasetId != null">dataset_id,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="modelConfigId != null">model_config_id,</if>
+            <if test="reportTitle != null">report_title,</if>
+            <if test="reportContent != null">report_content,</if>
+            <if test="analysisGoal != null">analysis_goal,</if>
+            <if test="reportStatus != null">report_status,</if>
+            <if test="rawResponse != null">raw_response,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="conversationId != null">#{conversationId},</if>
+            <if test="planId != null">#{planId},</if>
+            <if test="datasetId != null">#{datasetId},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="modelConfigId != null">#{modelConfigId},</if>
+            <if test="reportTitle != null">#{reportTitle},</if>
+            <if test="reportContent != null">#{reportContent},</if>
+            <if test="analysisGoal != null">#{analysisGoal},</if>
+            <if test="reportStatus != null">#{reportStatus},</if>
+            <if test="rawResponse != null">#{rawResponse},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+        </trim>
+    </insert>
+
+</mapper>

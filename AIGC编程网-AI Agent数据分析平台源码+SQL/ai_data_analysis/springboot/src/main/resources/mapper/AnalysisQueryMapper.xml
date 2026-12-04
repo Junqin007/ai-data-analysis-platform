@@ -1,0 +1,177 @@
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.AnalysisQueryMapper">
+
+    <select id="selectAll" resultType="com.example.entity.AnalysisQuery">
+        select aq.*, u.name as userName, d.name as datasetName
+        from analysis_query aq
+        left join `user` u on aq.user_id = u.id
+        left join dataset d on aq.dataset_id = d.id
+        <where>
+            <if test="datasetId != null"> and aq.dataset_id = #{datasetId}</if>
+            <if test="userId != null">
+                and (
+                    aq.user_id = #{userId}
+                    or exists (
+                        select 1 from analysis_conversation ac
+                        where ac.id = aq.conversation_id and ac.user_id = #{userId}
+                    )
+                )
+            </if>
+            <if test="conversationId != null"> and aq.conversation_id = #{conversationId}</if>
+            <if test="querySource != null and querySource != ''">
+                and (
+                    aq.query_source = #{querySource}
+                    <if test='"手动分析".equals(querySource)'> or aq.query_source is null</if>
+                )
+            </if>
+            <if test="question != null"> and aq.question like concat('%', #{question}, '%')</if>
+            <if test="intent != null"> and aq.intent = #{intent}</if>
+            <if test="status != null"> and aq.status = #{status}</if>
+        </where>
+        order by aq.id desc
+    </select>
+
+    <delete id="deleteById">
+        delete from analysis_query
+        where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.AnalysisQuery" useGeneratedKeys="true" keyProperty="id">
+        insert into analysis_query
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="conversationId != null">conversation_id,</if>
+            <if test="datasetId != null">dataset_id,</if>
+            <if test="modelConfigId != null">model_config_id,</if>
+            <if test="querySource != null">query_source,</if>
+            <if test="question != null">question,</if>
+            <if test="intent != null">intent,</if>
+            <if test="intentReason != null">intent_reason,</if>
+            <if test="needChart != null">need_chart,</if>
+            <if test="needSql != null">need_sql,</if>
+            <if test="generatedSql != null">generated_sql,</if>
+            <if test="sqlReason != null">sql_reason,</if>
+            <if test="usedTables != null">used_tables,</if>
+            <if test="usedFields != null">used_fields,</if>
+            <if test="safeSql != null">safe_sql,</if>
+            <if test="safetyStatus != null">safety_status,</if>
+            <if test="safetyMessage != null">safety_message,</if>
+            <if test="resultFields != null">result_fields,</if>
+            <if test="queryResult != null">query_result,</if>
+            <if test="resultCount != null">result_count,</if>
+            <if test="executeTime != null">execute_time,</if>
+            <if test="errorMessage != null">error_message,</if>
+            <if test="correctedSql != null">corrected_sql,</if>
+            <if test="correctionReason != null">correction_reason,</if>
+            <if test="resultSummary != null">result_summary,</if>
+            <if test="chartType != null">chart_type,</if>
+            <if test="chartTitle != null">chart_title,</if>
+            <if test="xField != null">x_field,</if>
+            <if test="yFields != null">y_fields,</if>
+            <if test="chartConfig != null">chart_config,</if>
+            <if test="dataInsight != null">data_insight,</if>
+            <if test="recommendedQuestions != null">recommended_questions,</if>
+            <if test="rawIntentResponse != null">raw_intent_response,</if>
+            <if test="rawSqlResponse != null">raw_sql_response,</if>
+            <if test="rawCorrectionResponse != null">raw_correction_response,</if>
+            <if test="rawChartResponse != null">raw_chart_response,</if>
+            <if test="rawInsightResponse != null">raw_insight_response,</if>
+            <if test="status != null">status,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="conversationId != null">#{conversationId},</if>
+            <if test="datasetId != null">#{datasetId},</if>
+            <if test="modelConfigId != null">#{modelConfigId},</if>
+            <if test="querySource != null">#{querySource},</if>
+            <if test="question != null">#{question},</if>
+            <if test="intent != null">#{intent},</if>
+            <if test="intentReason != null">#{intentReason},</if>
+            <if test="needChart != null">#{needChart},</if>
+            <if test="needSql != null">#{needSql},</if>
+            <if test="generatedSql != null">#{generatedSql},</if>
+            <if test="sqlReason != null">#{sqlReason},</if>
+            <if test="usedTables != null">#{usedTables},</if>
+            <if test="usedFields != null">#{usedFields},</if>
+            <if test="safeSql != null">#{safeSql},</if>
+            <if test="safetyStatus != null">#{safetyStatus},</if>
+            <if test="safetyMessage != null">#{safetyMessage},</if>
+            <if test="resultFields != null">#{resultFields},</if>
+            <if test="queryResult != null">#{queryResult},</if>
+            <if test="resultCount != null">#{resultCount},</if>
+            <if test="executeTime != null">#{executeTime},</if>
+            <if test="errorMessage != null">#{errorMessage},</if>
+            <if test="correctedSql != null">#{correctedSql},</if>
+            <if test="correctionReason != null">#{correctionReason},</if>
+            <if test="resultSummary != null">#{resultSummary},</if>
+            <if test="chartType != null">#{chartType},</if>
+            <if test="chartTitle != null">#{chartTitle},</if>
+            <if test="xField != null">#{xField},</if>
+            <if test="yFields != null">#{yFields},</if>
+            <if test="chartConfig != null">#{chartConfig},</if>
+            <if test="dataInsight != null">#{dataInsight},</if>
+            <if test="recommendedQuestions != null">#{recommendedQuestions},</if>
+            <if test="rawIntentResponse != null">#{rawIntentResponse},</if>
+            <if test="rawSqlResponse != null">#{rawSqlResponse},</if>
+            <if test="rawCorrectionResponse != null">#{rawCorrectionResponse},</if>
+            <if test="rawChartResponse != null">#{rawChartResponse},</if>
+            <if test="rawInsightResponse != null">#{rawInsightResponse},</if>
+            <if test="status != null">#{status},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.AnalysisQuery">
+        update analysis_query
+        <set>
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="conversationId != null">conversation_id = #{conversationId},</if>
+            <if test="datasetId != null">dataset_id = #{datasetId},</if>
+            <if test="modelConfigId != null">model_config_id = #{modelConfigId},</if>
+            <if test="querySource != null">query_source = #{querySource},</if>
+            <if test="question != null">question = #{question},</if>
+            <if test="intent != null">intent = #{intent},</if>
+            <if test="intentReason != null">intent_reason = #{intentReason},</if>
+            <if test="needChart != null">need_chart = #{needChart},</if>
+            <if test="needSql != null">need_sql = #{needSql},</if>
+            <if test="generatedSql != null">generated_sql = #{generatedSql},</if>
+            <if test="sqlReason != null">sql_reason = #{sqlReason},</if>
+            <if test="usedTables != null">used_tables = #{usedTables},</if>
+            <if test="usedFields != null">used_fields = #{usedFields},</if>
+            <if test="safeSql != null">safe_sql = #{safeSql},</if>
+            <if test="safetyStatus != null">safety_status = #{safetyStatus},</if>
+            <if test="safetyMessage != null">safety_message = #{safetyMessage},</if>
+            <if test="resultFields != null">result_fields = #{resultFields},</if>
+            <if test="queryResult != null">query_result = #{queryResult},</if>
+            <if test="resultCount != null">result_count = #{resultCount},</if>
+            <if test="executeTime != null">execute_time = #{executeTime},</if>
+            <if test="errorMessage != null">error_message = #{errorMessage},</if>
+            <if test="correctedSql != null">corrected_sql = #{correctedSql},</if>
+            <if test="correctionReason != null">correction_reason = #{correctionReason},</if>
+            <if test="resultSummary != null">result_summary = #{resultSummary},</if>
+            <if test="chartType != null">chart_type = #{chartType},</if>
+            <if test="chartTitle != null">chart_title = #{chartTitle},</if>
+            <if test="xField != null">x_field = #{xField},</if>
+            <if test="yFields != null">y_fields = #{yFields},</if>
+            <if test="chartConfig != null">chart_config = #{chartConfig},</if>
+            <if test="dataInsight != null">data_insight = #{dataInsight},</if>
+            <if test="recommendedQuestions != null">recommended_questions = #{recommendedQuestions},</if>
+            <if test="rawIntentResponse != null">raw_intent_response = #{rawIntentResponse},</if>
+            <if test="rawSqlResponse != null">raw_sql_response = #{rawSqlResponse},</if>
+            <if test="rawCorrectionResponse != null">raw_correction_response = #{rawCorrectionResponse},</if>
+            <if test="rawChartResponse != null">raw_chart_response = #{rawChartResponse},</if>
+            <if test="rawInsightResponse != null">raw_insight_response = #{rawInsightResponse},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </set>
+        where id = #{id}
+    </update>
+
+</mapper>

@@ -1,0 +1,79 @@
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.MetricDefinitionMapper">
+
+    <select id="selectByDatasetIdAndMetricCode" resultType="com.example.entity.MetricDefinition">
+        select * from metric_definition
+        where dataset_id = #{datasetId} and metric_code = #{metricCode}
+        limit 1
+    </select>
+
+    <select id="selectAll" resultType="com.example.entity.MetricDefinition">
+        select md.*, d.name as datasetName
+        from metric_definition md
+        left join dataset d on md.dataset_id = d.id
+        <where>
+            <if test="datasetId != null"> and md.dataset_id = #{datasetId}</if>
+            <if test="metricName != null"> and md.metric_name like concat('%', #{metricName}, '%')</if>
+            <if test="metricType != null"> and md.metric_type = #{metricType}</if>
+            <if test="status != null"> and md.status = #{status}</if>
+        </where>
+        order by md.sort asc, md.id desc
+    </select>
+
+    <delete id="deleteById">
+        delete from metric_definition
+        where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.MetricDefinition" useGeneratedKeys="true" keyProperty="id">
+        insert into metric_definition
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="datasetId != null">dataset_id,</if>
+            <if test="metricName != null">metric_name,</if>
+            <if test="metricCode != null">metric_code,</if>
+            <if test="metricType != null">metric_type,</if>
+            <if test="formula != null">formula,</if>
+            <if test="businessMeaning != null">business_meaning,</if>
+            <if test="sqlExpression != null">sql_expression,</if>
+            <if test="status != null">status,</if>
+            <if test="sort != null">sort,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="datasetId != null">#{datasetId},</if>
+            <if test="metricName != null">#{metricName},</if>
+            <if test="metricCode != null">#{metricCode},</if>
+            <if test="metricType != null">#{metricType},</if>
+            <if test="formula != null">#{formula},</if>
+            <if test="businessMeaning != null">#{businessMeaning},</if>
+            <if test="sqlExpression != null">#{sqlExpression},</if>
+            <if test="status != null">#{status},</if>
+            <if test="sort != null">#{sort},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.MetricDefinition">
+        update metric_definition
+        <set>
+            <if test="datasetId != null">dataset_id = #{datasetId},</if>
+            <if test="metricName != null">metric_name = #{metricName},</if>
+            <if test="metricCode != null">metric_code = #{metricCode},</if>
+            <if test="metricType != null">metric_type = #{metricType},</if>
+            <if test="formula != null">formula = #{formula},</if>
+            <if test="businessMeaning != null">business_meaning = #{businessMeaning},</if>
+            <if test="sqlExpression != null">sql_expression = #{sqlExpression},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="sort != null">sort = #{sort},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </set>
+        where id = #{id}
+    </update>
+
+</mapper>
